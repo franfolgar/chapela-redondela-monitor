@@ -1,7 +1,7 @@
 {
   "created_at": "2026-10-24T22:20:19.323545",
-  "last_check": "2026-12-04T19:31:00.612565",
-  "total_registrados": 68,
+  "last_check": "2026-12-04T19:45:44.497278",
+  "total_registrados": 69,
   "articulos": {
     "https://metropolitano.gal/agenda/magosto-y-tunel-del-terror-en-chapela/": {
       "title": "Magosto y Túnel del terror en Chapela",
@@ -638,6 +638,14 @@
       "event_date_key": "2026-12-04",
       "first_seen": "2026-12-04T19:31:00.612565",
       "notified_at": "2026-12-04T19:31:00.612565"
+    },
+    "https://metropolitano.gal/que-hacer/festin-de-marisco-chocolate-y-bosques-magicos-de-navidad-entre-los-planes-del-finde-en-vigo-y-su-area/": {
+      "title": "Festín de marisco, chocolate y bosques mágicos de Navidad entre los planes del finde en Vigo y su área",
+      "source": "Metropolitano (Qué Hacer)",
+      "event_date": "Viernes 4 de diciembre",
+      "event_date_key": "2026-12-04",
+      "first_seen": "2026-12-04T19:45:44.497278",
+      "notified_at": "2026-12-04T19:45:44.497278"
     }
   }
 }
