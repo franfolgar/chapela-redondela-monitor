@@ -1,7 +1,7 @@
 {
   "created_at": "2026-10-24T22:20:19.323545",
-  "last_check": "2026-12-05T14:01:08.605709",
-  "total_registrados": 72,
+  "last_check": "2026-12-05T22:01:09.426644",
+  "total_registrados": 73,
   "articulos": {
     "https://metropolitano.gal/agenda/magosto-y-tunel-del-terror-en-chapela/": {
       "title": "Magosto y Túnel del terror en Chapela",
@@ -670,6 +670,14 @@
       "event_date_key": "2026-12-07",
       "first_seen": "2026-12-05T14:01:08.605709",
       "notified_at": "2026-12-05T14:01:08.605709"
+    },
+    "https://metropolitano.gal/que-hacer/la-magia-y-la-diversion-tomaran-redondela-con-un-circo-de-nadal-gratuito-cargado-de-espectaculos/": {
+      "title": "La magia y la diversión tomarán Redondela con un Circo de Nadal gratuito cargado de espectáculos",
+      "source": "Metropolitano (Qué Hacer)",
+      "event_date": "24 de diciembre",
+      "event_date_key": "2026-12-24",
+      "first_seen": "2026-12-05T22:01:09.426644",
+      "notified_at": "2026-12-05T22:01:09.426644"
     }
   }
 }
