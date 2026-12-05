@@ -1,7 +1,7 @@
 {
   "created_at": "2026-10-24T22:20:19.323545",
-  "last_check": "2026-12-05T12:15:41.376854",
-  "total_registrados": 71,
+  "last_check": "2026-12-05T14:01:08.605709",
+  "total_registrados": 72,
   "articulos": {
     "https://metropolitano.gal/agenda/magosto-y-tunel-del-terror-en-chapela/": {
       "title": "Magosto y Túnel del terror en Chapela",
@@ -662,6 +662,14 @@
       "event_date_key": "2026-12-05",
       "first_seen": "2026-12-05T12:15:41.376854",
       "notified_at": "2026-12-05T12:15:41.376854"
+    },
+    "https://metropolitano.gal/que-hacer/la-navidad-transformara-o-porrino-con-mas-luces-un-encendido-unico-y-un-pre-fin-de-ano-con-king-africa/": {
+      "title": "La Navidad transformará O Porriño con más luces, un encendido único y un Pre Fin de Año con King África",
+      "source": "Metropolitano (Qué Hacer)",
+      "event_date": "Lunes, 7 de diciembre",
+      "event_date_key": "2026-12-07",
+      "first_seen": "2026-12-05T14:01:08.605709",
+      "notified_at": "2026-12-05T14:01:08.605709"
     }
   }
 }
