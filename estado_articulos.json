@@ -1,7 +1,7 @@
 {
   "created_at": "2026-10-24T22:20:19.323545",
-  "last_check": "2026-12-04T19:45:44.497278",
-  "total_registrados": 69,
+  "last_check": "2026-12-05T12:15:41.376854",
+  "total_registrados": 71,
   "articulos": {
     "https://metropolitano.gal/agenda/magosto-y-tunel-del-terror-en-chapela/": {
       "title": "Magosto y Túnel del terror en Chapela",
@@ -646,6 +646,22 @@
       "event_date_key": "2026-12-04",
       "first_seen": "2026-12-04T19:45:44.497278",
       "notified_at": "2026-12-04T19:45:44.497278"
+    },
+    "https://metropolitano.gal/que-hacer/o-morrazo-ya-saborea-las-delicias-del-mar-en-una-cita-gastro-perfecta-para-el-puente-estos-son-sus-precios/": {
+      "title": "O Morrazo ya saborea las delicias del mar en una cita gastro perfecta para el puente, estos son sus precios",
+      "source": "Metropolitano (Qué Hacer)",
+      "event_date": "Martes 8 de diciembre",
+      "event_date_key": "2026-12-08",
+      "first_seen": "2026-12-05T12:15:41.376854",
+      "notified_at": "2026-12-05T12:15:41.376854"
+    },
+    "https://metropolitano.gal/que-hacer/las-fiestas-gastro-mas-top-de-las-rias-baixas-recorreran-galicia-y-portugal-en-forma-de-tapas-totalmente-gratis/": {
+      "title": "Las fiestas gastro más top de las Rías Baixas recorrerán Galicia y Portugal en forma de tapas totalmente gratis",
+      "source": "Metropolitano (Qué Hacer)",
+      "event_date": "05/12/2026",
+      "event_date_key": "2026-12-05",
+      "first_seen": "2026-12-05T12:15:41.376854",
+      "notified_at": "2026-12-05T12:15:41.376854"
     }
   }
 }
