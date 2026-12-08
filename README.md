@@ -19,10 +19,6 @@ Monitor automatizado en Python diseñado para vigilar diariamente y en tiempo re
    - API de publicaciones de la categoría de ocio y eventos culturales.
    - Extracción de artículos completos y extractos.
 
-4. **Concello de Redondela - Axenda Completa** ([redondela.gal/agenda/categoria/axenda-completa/](https://redondela.gal/agenda/categoria/axenda-completa/)):
-   - Conexión oficial vía The Events Calendar REST API del Concello.
-   - Extracción de convocatorias culturales, contacontos, festivales, clubes de lectura y exposiciones en Redondela y Chapela.
-
 ---
 
 ## 🚀 Características Principales
@@ -94,20 +90,6 @@ El bot está configurado para ejecutarse automáticamente mediante **GitHub Acti
 ### Opción 2: Servidor 24/7 en Render (Web Service opcional)
 
 Si se prefiere una respuesta interactiva en tiempo real (< 1 segundo a comandos `/eventos`), el repositorio incluye [`render.yaml`](file:///C:/Users/fran_/.gemini/antigravity/scratch/chapela-redondela-monitor/render.yaml). Ten en cuenta que un servicio 24/7 en Render consume unas ~720 horas/mes de la cuota compartida de tu workspace. Si se utiliza GitHub Actions, el servicio de Render puede permanecer suspendido o eliminado.
-
----
-
-### Agenda del Concello de Redondela desde el PC
-
-`redondela.gal` bloquea (403) las peticiones desde GitHub Actions y otros centros de datos. Para que el bot siga recibiendo sus eventos, un PC doméstico descarga la agenda y la sube al repositorio como `agenda_redondela.json`; si la consulta en directo falla, el monitor usa esa copia.
-
-```powershell
-# Exportar una vez (sin subir al repo):
-python monitor.py --export-redondela --no-push
-
-# Programar la exportación cada hora (commit y push solo si la agenda cambia):
-powershell -ExecutionPolicy Bypass -File programar_exportacion_agenda.ps1
-```
 
 ---
 
