@@ -629,6 +629,48 @@ def fetch_redondela_agenda(session: requests.Session) -> List[Dict[str, Any]]:
         return load_redondela_cache()
 
 
+REDONDELA_STALE_DAYS = 3  # Días sin actualizar la copia antes de avisar al administrador
+REDONDELA_ALERT_FILE = BASE_DIR / "aviso_agenda_redondela.tmp"  # Local (ignorado): fecha del último aviso
+
+
+def alert_stale_redondela_cache(error: str) -> None:
+    """
+    Si la copia de la agenda del Concello lleva más de REDONDELA_STALE_DAYS días sin actualizarse,
+    avisa por Telegram al administrador (TELEGRAM_CHAT_ID), como mucho una vez al día.
+    Así un fallo continuado de la exportación no pasa desapercibido durante semanas.
+    """
+    generated_at = None
+    try:
+        with open(REDONDELA_CACHE_FILE, "r", encoding="utf-8") as f:
+            generated_at = datetime.fromisoformat(json.load(f).get("generated_at", ""))
+    except Exception:
+        pass
+    age_days = (datetime.now() - generated_at).days if generated_at else None
+    if age_days is not None and age_days < REDONDELA_STALE_DAYS:
+        return
+
+    today_iso = date.today().isoformat()
+    try:
+        if REDONDELA_ALERT_FILE.read_text(encoding="utf-8").strip() == today_iso:
+            return  # Ya se avisó hoy
+    except OSError:
+        pass
+
+    if not TELEGRAM_CHAT_ID:
+        logger.warning("Agenda del Concello desactualizada, pero no hay TELEGRAM_CHAT_ID para avisar.")
+        return
+    age_text = f"{age_days} días" if age_days is not None else "un tiempo desconocido"
+    message = (
+        "⚠️ <b>Agenda del Concello de Redondela desactualizada</b>\n\n"
+        f"La copia <code>{REDONDELA_CACHE_FILE.name}</code> lleva {age_text} sin actualizarse, "
+        "así que el bot no avisa de eventos nuevos del Concello.\n\n"
+        f"Último error: <code>{escape_telegram_html(error[:300])}</code>"
+    )
+    if send_telegram_message(TELEGRAM_CHAT_ID, message) == "ok":
+        REDONDELA_ALERT_FILE.write_text(today_iso, encoding="utf-8")
+        logger.info("Aviso de agenda desactualizada enviado al administrador.")
+
+
 def export_redondela_agenda(push: bool = True) -> int:
     """
     Descarga la agenda del Concello y la guarda en agenda_redondela.json para que GitHub Actions
@@ -641,6 +683,7 @@ def export_redondela_agenda(push: bool = True) -> int:
         items = fetch_redondela_agenda_live(create_session())
     except Exception as e:
         logger.error(f"Exportación cancelada: no se pudo consultar redondela.gal ({e}).")
+        alert_stale_redondela_cache(str(e))
         return 1
 
     previous_events = None
