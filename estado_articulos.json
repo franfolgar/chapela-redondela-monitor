@@ -1,7 +1,7 @@
 {
   "created_at": "2026-10-24T22:20:19.323545",
-  "last_check": "2026-12-11T18:30:57.643792",
-  "total_registrados": 76,
+  "last_check": "2026-12-12T10:15:40.428422",
+  "total_registrados": 77,
   "articulos": {
     "https://metropolitano.gal/agenda/magosto-y-tunel-del-terror-en-chapela/": {
       "title": "Magosto y Túnel del terror en Chapela",
@@ -702,6 +702,14 @@
       "event_date_key": "2027-01-10",
       "first_seen": "2026-12-11T18:30:57.643792",
       "notified_at": "2026-12-11T18:30:57.643792"
+    },
+    "https://metropolitano.gal/que-hacer/trasnos-musica-y-un-tunel-de-navidad-para-viajar-a-un-universo-magico-en-el-area-de-vigo/": {
+      "title": "Trasnos, música y un túnel de Navidad para viajar a un universo mágico en el área de Vigo",
+      "source": "Metropolitano (Qué Hacer)",
+      "event_date": "Sábado 12 de diciembre",
+      "event_date_key": "2026-12-12",
+      "first_seen": "2026-12-12T10:15:40.428422",
+      "notified_at": "2026-12-12T10:15:40.428422"
     }
   }
 }
