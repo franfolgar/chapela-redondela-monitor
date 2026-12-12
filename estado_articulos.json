@@ -1,7 +1,7 @@
 {
   "created_at": "2026-10-24T22:20:19.323545",
-  "last_check": "2026-12-12T10:15:40.428422",
-  "total_registrados": 77,
+  "last_check": "2026-12-12T17:15:41.597244",
+  "total_registrados": 78,
   "articulos": {
     "https://metropolitano.gal/agenda/magosto-y-tunel-del-terror-en-chapela/": {
       "title": "Magosto y Túnel del terror en Chapela",
@@ -710,6 +710,14 @@
       "event_date_key": "2026-12-12",
       "first_seen": "2026-12-12T10:15:40.428422",
       "notified_at": "2026-12-12T10:15:40.428422"
+    },
+    "https://metropolitano.gal/que-hacer/vuelve-el-rondallas-fest-un-festival-de-pelicula-que-reune-agrupaciones-de-todo-el-area-de-vigo/": {
+      "title": "Vuelve el Rondallas Fest, un festival de película que reúne agrupaciones de todo el área de Vigo",
+      "source": "Metropolitano (Qué Hacer)",
+      "event_date": "19 y 20 de diciembre",
+      "event_date_key": "2026-12-20",
+      "first_seen": "2026-12-12T17:15:41.597244",
+      "notified_at": "2026-12-12T17:15:41.597244"
     }
   }
 }
