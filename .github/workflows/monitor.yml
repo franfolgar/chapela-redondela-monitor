@@ -47,6 +47,15 @@ jobs:
           restore-keys: |
             subscribers-
 
+      # En una caché aparte: cambiar el "path" de la de suscriptores invalidaría las guardadas
+      - name: Restaurar turnos de consulta de las fuentes
+        uses: actions/cache/restore@v4
+        with:
+          path: fuentes_estado.json
+          key: fuentes-${{ github.run_id }}
+          restore-keys: |
+            fuentes-
+
       - name: Instalar dependencias
         run: |
           python -m pip install --upgrade pip
@@ -71,6 +80,13 @@ jobs:
         with:
           path: suscriptores.json
           key: subscribers-${{ github.run_id }}
+
+      - name: Guardar turnos de consulta de las fuentes
+        uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: fuentes_estado.json
+          key: fuentes-${{ github.run_id }}
 
       - name: Guardar estado actualizado en el repositorio
         run: |

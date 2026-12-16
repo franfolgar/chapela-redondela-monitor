@@ -8,6 +8,8 @@ Vigila periódicamente las webs:
   - https://www.vigopeques.com/
   - https://metropolitano.gal/agenda/
   - https://metropolitano.gal/seccion/que-hacer/
+  - https://vigoplan.com/ (eventos y noticias)
+  - https://www.paxinasgalegas.es/fiestas/ (fiestas de Redondela con fecha confirmada)
 
 Gestión de usuarios y suscriptores:
   - Detecta a cualquier nuevo usuario que pulse /start en Telegram.
@@ -54,6 +56,7 @@ KEYWORDS = [k.strip() for k in raw_keywords.split(",") if k.strip()]
 DATA_FILE = BASE_DIR / "estado_articulos.json"
 SUBSCRIBERS_FILE = BASE_DIR / "suscriptores.json"
 LOG_FILE = BASE_DIR / "monitor.log"
+SOURCES_FILE = BASE_DIR / "fuentes_estado.json"  # Próxima consulta permitida por fuente (en CI va en la caché)
 MAX_FUTURE_DAYS = 60  # Ventana máxima de eventos futuros a mostrar (próximos 2 meses)
 DATA_LOCK = threading.Lock()  # Previene condiciones de carrera en lectura/escritura concurrente
 
@@ -128,6 +131,15 @@ def create_session() -> requests.Session:
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/json,*/*;q=0.8",
         "Accept-Language": "es-ES,es;q=0.9,gl;q=0.8,en;q=0.7",
     })
+
+    # Webs que rechazan las peticiones en esta pasada: se deja de insistir (ver poll_source)
+    session.blocked_hosts = set()
+
+    def note_block(resp: requests.Response, *args: Any, **kwargs: Any) -> None:
+        if resp.status_code in (401, 403, 429):
+            session.blocked_hosts.add(urlparse(resp.url).netloc)
+
+    session.hooks["response"].append(note_block)
     return session
 
 
@@ -246,6 +258,28 @@ def build_event_date(day: int, month: int, text: str) -> Optional[date]:
         return None
 
 
+def parse_vigoplan_dates(page: str) -> Optional[Tuple[date, str]]:
+    """
+    Lee inicio y fin de los datos schema.org de un evento de Vigo Plan.
+    Si el evento ya empezó pero sigue en curso, cuenta como evento de hoy.
+    """
+    m = re.search(r'"startDate":\s*"(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?', page)
+    if not m:
+        return None
+    start = date.fromisoformat(m.group(1))
+    m_end = re.search(r'"endDate":\s*"(\d{4}-\d{2}-\d{2})', page)
+    end = date.fromisoformat(m_end.group(1)) if m_end else start
+    if start < date.today() <= end:
+        return date.today(), ""
+    hour = m.group(2) or ""
+    return start, "" if hour == "00:00" else hour
+
+
+def format_event_day(day: date, hour: str = "") -> str:
+    """Formato "Sábado, 19 de diciembre (20:00)"."""
+    return f"{DAYS_ES[day.weekday()]}, {day.day} de {MONTHS_ES[day.month]}" + (f" ({hour})" if hour else "")
+
+
 def extract_event_date(session: requests.Session, url: str, title: str, content: str, pub_date: str) -> Tuple[str, Optional[date]]:
     """Determina la fecha del evento a partir de metadatos o menciones en el texto."""
     event_date_str = ""
@@ -264,6 +298,16 @@ def extract_event_date(session: requests.Session, url: str, title: str, content:
                     event_date_str = raw
         except Exception as e:
             logger.debug(f"No se pudo extraer caja EventON de {url}: {e}")
+
+    if "vigoplan.com/eventos/" in url:
+        try:
+            resp = session.get(url, timeout=20)
+            if resp.status_code == 200:
+                found = parse_vigoplan_dates(resp.text)
+                if found:
+                    return format_event_day(*found), found[0]
+        except Exception as e:
+            logger.debug(f"No se pudo extraer la fecha de {url}: {e}")
 
     blob = f"{title}. {content}"
     if not event_date_str:
@@ -543,12 +587,129 @@ def fetch_vigopeques_searches(session: requests.Session, keywords: List[str]) ->
     return items
 
 
+def fetch_vigopeques(session: requests.Session) -> List[Dict[str, Any]]:
+    """Todas las consultas a VigoPeques; si la web rechaza una, no se hacen las demás."""
+    items: List[Dict[str, Any]] = []
+    for step in (
+        fetch_vigopeques_rss,
+        fetch_vigopeques_tag_redondela,
+        fetch_vigopeques_home,
+        lambda ses: fetch_vigopeques_searches(ses, KEYWORDS),
+    ):
+        items.extend(step(session))
+        if "www.vigopeques.com" in session.blocked_hosts:
+            break
+    return items
+
+
+def fetch_vigoplan(session: requests.Session) -> List[Dict[str, Any]]:
+    """
+    Últimos eventos y noticias de Vigo Plan (API de WordPress). Se filtran aquí por palabras clave:
+    su robots.txt pide no usar el buscador.
+    """
+    items = []
+    for kind, count in (("mec-events", 100), ("posts", 20)):
+        url = f"https://vigoplan.com/wp-json/wp/v2/{kind}?per_page={count}&_fields=id,date,link,title,content"
+        try:
+            resp = session.get(url, timeout=30)
+            resp.raise_for_status()
+            for ev in resp.json():
+                items.append({
+                    "id": str(ev.get("id")),
+                    "url": clean_url(ev.get("link", "")),
+                    "title": strip_html(ev.get("title", {}).get("rendered", "")),
+                    "content": strip_html(ev.get("content", {}).get("rendered", "")),
+                    "source": "Vigo Plan",
+                    "date": ev.get("date", ""),
+                })
+        except Exception as e:
+            logger.error(f"Error consultando Vigo Plan ({kind}): {e}")
+            if "vigoplan.com" in session.blocked_hosts:
+                break
+    logger.info(f"Vigo Plan: {len(items)} eventos y noticias obtenidos.")
+    return items
+
+
+def parse_paxinas_galegas(page: Any) -> List[Dict[str, Any]]:
+    """
+    Fiestas de Redondela en Páxinas Galegas. Solo las de fecha confirmada: son las que llevan el año
+    en el enlace, p. ej. "(2026)"; el resto muestra una fecha orientativa de la edición anterior.
+    """
+    items = []
+    for box in BeautifulSoup(page, "html.parser").select(".item-content"):
+        a_el = box.select_one(".item-title a[href]")
+        date_el = box.select_one(".item-date")
+        if not a_el or not date_el:
+            continue
+        m_year = re.search(r"\((20\d{2})(?:-20\d{2})?\)", a_el.get("title", ""))
+        raw_date = date_el.get_text(" ", strip=True)
+        if not m_year or "APLAZAD" in box.get_text(" ").upper():
+            continue
+        m_date = re.match(r"(\d{1,2})(?:\s+de\s+([a-z]+))?(?:\s+al\s+\d{1,2}\s+de\s+([a-z]+))?", raw_date, re.I)
+        month = MONTH_MAP.get((m_date.group(2) or m_date.group(3) or "").lower()) if m_date else None
+        if not month:
+            continue
+        year = m_year.group(1)
+        day = build_event_date(int(m_date.group(1)), month, year)
+        if not day:
+            continue
+        desc_el = box.select_one(".item-description")
+        items.append({
+            # La URL se repite cada año: se añade la edición para que la siguiente también se avise
+            "id": a_el["href"],
+            "url": f"https://www.paxinasgalegas.es{a_el['href']}?edicion={year}",
+            "title": " ".join(a_el.get_text(" ", strip=True).split()),
+            "content": desc_el.get_text(" ", strip=True) if desc_el else "",
+            "source": "Páxinas Galegas",
+            "event_date": raw_date[0].upper() + raw_date[1:] if " al " in raw_date else format_event_day(day),
+            "event_date_key": day.isoformat(),
+            "date": "",
+        })
+    return items
+
+
+def fetch_paxinas_galegas(session: requests.Session) -> List[Dict[str, Any]]:
+    """Consulta el listado de fiestas de Redondela (incluye Chapela) de Páxinas Galegas."""
+    items = []
+    try:
+        resp = session.get("https://www.paxinasgalegas.es/fiestas/fiestas-redondela-298.html", timeout=30)
+        resp.raise_for_status()
+        items = parse_paxinas_galegas(resp.content)
+        logger.info(f"Páxinas Galegas: {len(items)} fiestas con fecha confirmada.")
+    except Exception as e:
+        logger.error(f"Error consultando Páxinas Galegas: {e}")
+    return items
+
+
+def poll_source(session: requests.Session, name: str, host: str, hours: float, fetch: Any) -> List[Dict[str, Any]]:
+    """
+    Consulta una fuente como mucho cada `hours` horas, aunque el bot se ejecute cada 15 minutos.
+    Si la web rechaza las peticiones, se espera 12 horas antes de volver a intentarlo.
+    """
+    try:
+        schedule = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        schedule = {}
+    if time.time() < schedule.get(name, 0):
+        logger.info(f"{name}: consultada hace poco; próxima consulta más tarde.")
+        return []
+
+    items = fetch(session)
+    blocked = host in session.blocked_hosts
+    if blocked:
+        logger.warning(f"{name} rechaza las peticiones; se reintentará dentro de 12 horas.")
+    # 5 min de margen para que el retraso del cron no salte un turno
+    schedule[name] = time.time() + (12 if blocked else hours) * 3600 - 300
+    SOURCES_FILE.write_text(json.dumps(schedule), encoding="utf-8")
+    return items
+
+
 # ==============================================================================
 # PROCESAMIENTO Y DEDUPLICACIÓN
 # ==============================================================================
 
 def get_all_matched_articles(known_articles: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
-    """Obtiene artículos filtrados de Metropolitano (Agenda y Qué Hacer) y VigoPeques."""
+    """Obtiene artículos filtrados de Metropolitano (Agenda y Qué Hacer), VigoPeques, Vigo Plan y Páxinas Galegas."""
     session = create_session()
 
     raw_items = []
@@ -556,11 +717,10 @@ def get_all_matched_articles(known_articles: Optional[Dict[str, Any]] = None) ->
     raw_items.extend(fetch_metropolitano_agenda(session))
     raw_items.extend(fetch_metropolitano_que_hacer(session))
 
-    # 2. VigoPeques: Feed general, tag específico de Redondela, portada y buscador
-    raw_items.extend(fetch_vigopeques_rss(session))
-    raw_items.extend(fetch_vigopeques_tag_redondela(session))
-    raw_items.extend(fetch_vigopeques_home(session))
-    raw_items.extend(fetch_vigopeques_searches(session, KEYWORDS))
+    # 2. Fuentes que se consultan con menos frecuencia para no sobrecargarlas
+    raw_items.extend(poll_source(session, "VigoPeques", "www.vigopeques.com", 4, fetch_vigopeques))
+    raw_items.extend(poll_source(session, "Vigo Plan", "vigoplan.com", 2, fetch_vigoplan))
+    raw_items.extend(poll_source(session, "Páxinas Galegas", "www.paxinasgalegas.es", 12, fetch_paxinas_galegas))
 
     # Deduplicar por URL canónica
     deduped_by_url: Dict[str, Dict[str, Any]] = {}
@@ -621,22 +781,46 @@ asi vive gran nuevo nueva fin semana planes plan gratis todo todos toda todas lo
 """.split())
 
 
+# Gallego -> castellano, para reconocer el mismo evento en los dos idiomas
+TITLE_SYNONYMS = {
+    "nadal": "navidad", "navidena": "navidad", "navideno": "navidad", "festa": "fiesta", "festas": "fiesta",
+    "fiestas": "fiesta", "concerto": "concierto", "concertos": "concierto", "conciertos": "concierto",
+    "xadrez": "ajedrez", "obradoiro": "taller", "obradoiros": "taller", "talleres": "taller",
+    "mercadillo": "mercado", "mercados": "mercado", "reis": "reyes", "cabalgatas": "cabalgata",
+    "titeres": "titere", "monicreques": "titere", "roteiro": "ruta", "andaina": "ruta",
+    "entroido": "carnaval", "maxia": "magia", "nenos": "ninos", "infantis": "infantil",
+}
+
+# Palabras de tipo de evento: por sí solas no bastan para decir que dos eventos son el mismo
+GENERIC_WORDS = set("""
+navidad fiesta festival concierto mercado taller teatro torneo programa programacion ciclo cultural infantil actividades
+evento eventos musica espectaculo ruta reyes carnaval
+""".split())
+
+
 def normalize_words(text: str) -> Set[str]:
     """Palabras significativas (minúsculas, sin tildes, 4+ letras, sin palabras vacías) de un texto."""
     text = unicodedata.normalize("NFKD", text.lower())
     text = "".join(c for c in text if not unicodedata.combining(c))
-    return {w for w in re.findall(r"[a-z0-9]+", text) if len(w) >= 4 and w not in TITLE_STOPWORDS}
+    words = {TITLE_SYNONYMS.get(w, w) for w in re.findall(r"[a-z0-9]+", text)}
+    return {w for w in words if len(w) >= 4 and w not in TITLE_STOPWORDS and not re.fullmatch(r"20\d{2}", w)}
 
 
 def is_same_event(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
     """
-    Decide si dos artículos de fuentes distintas hablan del mismo evento:
-    misma fecha de evento y al menos 2 palabras significativas comunes que supongan
-    la mitad o más del título más corto. Si cada título nombra un lugar distinto
-    (Chapela frente a Redondela) se consideran eventos diferentes.
+    Decide si dos artículos hablan del mismo evento:
+    - Misma fecha y al menos 2 palabras significativas comunes que supongan la mitad o más del título más corto.
+    - Fuentes distintas con fechas a 7 días o menos (una da el inicio y otra otro día del programa):
+      se exigen 3 palabras comunes y el 60 % del título más corto.
+    Compartir solo palabras genéricas (festival, navidad...) no basta si ambos títulos tienen nombre propio,
+    y si cada título nombra un lugar distinto (Chapela frente a Redondela) son eventos diferentes.
     """
-    date_key = a.get("event_date_key")
-    if not date_key or date_key != b.get("event_date_key"):
+    try:
+        gap = abs((date.fromisoformat(a["event_date_key"]) - date.fromisoformat(b["event_date_key"])).days)
+    except (KeyError, TypeError, ValueError):
+        return False
+    other_source = bool(a.get("source") and b.get("source") and a["source"] != b["source"])
+    if gap > (7 if other_source else 0):
         return False
 
     places_a = set(extract_matched_keywords(a.get("title", ""), KEYWORDS))
@@ -650,7 +834,10 @@ def is_same_event(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
     if not words_a or not words_b:
         return False
     common = words_a & words_b
-    return len(common) >= 2 and len(common) / min(len(words_a), len(words_b)) >= 0.5
+    if not common - GENERIC_WORDS and words_a - GENERIC_WORDS and words_b - GENERIC_WORDS:
+        return False
+    min_common, min_ratio = (2, 0.5) if gap == 0 else (3, 0.6)
+    return len(common) >= min_common and len(common) / min(len(words_a), len(words_b)) >= min_ratio
 
 
 def find_same_event(art: Dict[str, Any], known: Dict[str, Dict[str, Any]]) -> Optional[str]:
@@ -694,8 +881,8 @@ def get_sorted_future_events(articles: List[Dict[str, Any]], max_days: int = MAX
     # Quitar el mismo evento publicado por varias fuentes (se queda el primero)
     unique_events: List[Dict[str, Any]] = []
     for ev in future_events:
-        candidate = {"title": ev["title"], "event_date_key": ev["dt_key"].isoformat()}
-        if not any(is_same_event(candidate, {"title": u["title"], "event_date_key": u["dt_key"].isoformat()}) for u in unique_events):
+        candidate = {**ev, "event_date_key": ev["dt_key"].isoformat()}
+        if not any(is_same_event(candidate, {**u, "event_date_key": u["dt_key"].isoformat()}) for u in unique_events):
             unique_events.append(ev)
     return unique_events
 
@@ -710,6 +897,12 @@ def get_future_events_from_state(state: Dict[str, Any], max_days: int = MAX_FUTU
         item["url"] = url
         articles_list.append(item)
     return get_sorted_future_events(articles_list, max_days=max_days)
+
+
+def merge_with_state(current: List[Dict[str, Any]], known: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Añade a lo recién consultado lo ya guardado: no todas las fuentes se consultan en cada pasada."""
+    current_urls = {art["url"] for art in current}
+    return current + [{**art, "url": url} for url, art in known.items() if url not in current_urls]
 
 
 def should_notify_article(art: Dict[str, Any]) -> Tuple[bool, str]:
@@ -1018,7 +1211,7 @@ def build_welcome_message(first_name: str, future_events: List[Dict[str, Any]]) 
         f"A continuación tienes la <b>cartelera de los próximos eventos</b> confirmados en la comarca para que no te pierdas ninguno:\n\n"
         f"{cartelera}\n\n"
         f"🔔 <b>¿Cómo funciona?</b>\n"
-        f"Cada vez que se publique una nueva fiesta, magosto, festival o plan cultural en <b>Metropolitano</b> o <b>VigoPeques</b>, recibirás un aviso automático al momento por aquí.\n\n"
+        f"Cada vez que se publique una nueva fiesta, magosto, festival o plan cultural en <b>Metropolitano</b>, <b>VigoPeques</b>, <b>Vigo Plan</b> o <b>Páxinas Galegas</b>, recibirás un aviso automático al momento por aquí.\n\n"
         f"<i>¡Disfruta de los planes de nuestra tierra!</i>"
     )
     return message
@@ -1299,7 +1492,7 @@ def run(force_future_summary: bool = False, server_mode: bool = False):
     # PASO 2: Consultar fuentes web para detectar nuevos eventos
     known_articles = previous_state.get("articulos", {})
     current_matches = get_all_matched_articles(known_articles=known_articles)
-    future_events = get_sorted_future_events(current_matches)
+    future_events = get_sorted_future_events(merge_with_state(current_matches, previous_state.get("articulos", {})))
 
     # PASO 3: Procesar Telegram de nuevo por si entraron comandos durante el scrape
     if not server_mode:
@@ -1365,6 +1558,11 @@ def run(force_future_summary: bool = False, server_mode: bool = False):
             should_notify, reason = should_notify_article(art)
             if not should_notify:
                 logger.info(f"Omitiendo alerta de {art['title']}: {reason}")
+                # Páxinas Galegas publica con muchos meses de antelación: no se archiva lo lejano,
+                # para avisar cuando entre en la ventana de días
+                limit_iso = (date.today() + timedelta(days=MAX_FUTURE_DAYS)).isoformat()
+                if art["source"] == "Páxinas Galegas" and (art.get("event_date_key") or "") > limit_iso:
+                    continue
                 cleaned_saved_articles[url] = {
                     "title": art["title"],
                     "source": art["source"],
@@ -1516,7 +1714,7 @@ class TelegramWebhookHandler(BaseHTTPRequestHandler):
                     if not future_events:
                         logger.info("Cartelera vacía en petición de Telegram; ejecutando escaneo de rescate...")
                         current_matches = get_all_matched_articles(known_articles=previous_state.get("articulos", {}))
-                        future_events = get_sorted_future_events(current_matches)
+                        future_events = get_sorted_future_events(merge_with_state(current_matches, previous_state.get("articulos", {})))
                         if current_matches:
                             threading.Thread(target=run, kwargs={"force_future_summary": False, "server_mode": True}, daemon=True).start()
 
@@ -1605,7 +1803,7 @@ def run_listener_loop():
             # Cada 30 minutos refrescar eventos raspando las webs
             if time.time() - last_scrape > 1800:
                 current_matches = get_all_matched_articles(known_articles=previous_state.get("articulos", {}))
-                future_events = get_sorted_future_events(current_matches)
+                future_events = get_sorted_future_events(merge_with_state(current_matches, previous_state.get("articulos", {})))
                 last_scrape = time.time()
 
             # Long polling con timeout=20s (devuelve respuesta instantánea si llega un comando)

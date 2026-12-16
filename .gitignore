@@ -6,3 +6,4 @@ __pycache__/
 *.tmp.*
 suscriptores.json
 .venv/
+fuentes_estado.json

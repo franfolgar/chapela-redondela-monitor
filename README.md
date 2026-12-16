@@ -19,6 +19,12 @@ Monitor automatizado en Python diseñado para vigilar diariamente y en tiempo re
    - API de publicaciones de la categoría de ocio y eventos culturales.
    - Extracción de artículos completos y extractos.
 
+4. **Vigo Plan** ([vigoplan.com](https://vigoplan.com/)):
+   - Últimos eventos y noticias (API de WordPress), filtrados por palabras clave. Cada 2 horas.
+
+5. **Páxinas Galegas** ([fiestas en Redondela](https://www.paxinasgalegas.es/fiestas/fiestas-redondela-298.html)):
+   - Solo fiestas con fecha confirmada. Cada 12 horas.
+
 ---
 
 ## 🚀 Características Principales
