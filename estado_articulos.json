@@ -1,7 +1,7 @@
 {
   "created_at": "2026-10-24T22:20:19.323545",
-  "last_check": "2026-12-12T17:15:41.597244",
-  "total_registrados": 78,
+  "last_check": "2026-12-16T12:31:35.512049",
+  "total_registrados": 98,
   "articulos": {
     "https://metropolitano.gal/agenda/magosto-y-tunel-del-terror-en-chapela/": {
       "title": "Magosto y Túnel del terror en Chapela",
@@ -718,6 +718,166 @@
       "event_date_key": "2026-12-20",
       "first_seen": "2026-12-12T17:15:41.597244",
       "notified_at": "2026-12-12T17:15:41.597244"
+    },
+    "https://vigoplan.com/eventos/mercado-de-nadal-a-toupa-de-chapela/": {
+      "title": "Mercado de Nadal A Toupa de Chapela",
+      "source": "Vigo Plan",
+      "event_date": "Sábado, 12 de diciembre (12:00)",
+      "event_date_key": "2026-12-12",
+      "first_seen": "2026-12-16T12:31:35.512049",
+      "notified_at": null
+    },
+    "https://vigoplan.com/eventos/likes-filtros-e-vidas-im-perfectas-en-chapela/": {
+      "title": "Likes, filtros e vidas IM-PERFECTAS en Chapela",
+      "source": "Vigo Plan",
+      "event_date": "Domingo, 13 de diciembre (18:00)",
+      "event_date_key": "2026-12-13",
+      "first_seen": "2026-12-16T12:31:35.512049",
+      "notified_at": null
+    },
+    "https://vigoplan.com/eventos/festival-de-navidad-2026-de-vilar-de-infesta/": {
+      "title": "Festival de Navidad 2026 de Vilar de Infesta",
+      "source": "Vigo Plan",
+      "event_date": "Sábado, 12 de diciembre (17:00)",
+      "event_date_key": "2026-12-12",
+      "first_seen": "2026-12-16T12:31:35.512049",
+      "notified_at": null
+    },
+    "https://www.paxinasgalegas.es/fiestas/san-roman-de-saxamonde-redondela-53113.html?edicion=2026": {
+      "title": "San Román de Saxamonde en Redondela",
+      "source": "Páxinas Galegas",
+      "event_date": "18 al 21 de noviembre",
+      "event_date_key": "2026-11-18",
+      "first_seen": "2026-12-16T12:31:35.512049",
+      "notified_at": null
+    },
+    "https://www.paxinasgalegas.es/fiestas/magosto-da-sinha-paca-redondela-16552.html?edicion=2026": {
+      "title": "VIII Magosto da Sinha Paca en Redondela",
+      "source": "Páxinas Galegas",
+      "event_date": "Sábado, 21 de noviembre",
+      "event_date_key": "2026-11-21",
+      "first_seen": "2026-12-16T12:31:35.512049",
+      "notified_at": null
+    },
+    "https://www.paxinasgalegas.es/fiestas/magosto-de-trasma%c3%b1o-redondela-34260.html?edicion=2026": {
+      "title": "Magosto de Trasmañó en Redondela",
+      "source": "Páxinas Galegas",
+      "event_date": "Sábado, 21 de noviembre",
+      "event_date_key": "2026-11-21",
+      "first_seen": "2026-12-16T12:31:35.512049",
+      "notified_at": null
+    },
+    "https://www.paxinasgalegas.es/fiestas/no-estoy-bien-con-david-fernandez-redondela-53187.html?edicion=2026": {
+      "title": "No Estoy Bien con David Fernández en Redondela",
+      "source": "Páxinas Galegas",
+      "event_date": "Sábado, 21 de noviembre",
+      "event_date_key": "2026-11-21",
+      "first_seen": "2026-12-16T12:31:35.512049",
+      "notified_at": null
+    },
+    "https://www.paxinasgalegas.es/fiestas/dia-internacional-da-eliminacion-da-violencia-contra-a-muller-redondela-34585.html?edicion=2026": {
+      "title": "Día Internacional da Eliminación da Violencia Contra a Muller en Redondela",
+      "source": "Páxinas Galegas",
+      "event_date": "22 al 27 de noviembre",
+      "event_date_key": "2026-11-22",
+      "first_seen": "2026-12-16T12:31:35.512049",
+      "notified_at": null
+    },
+    "https://www.paxinasgalegas.es/fiestas/acendido-do-alumeado-de-nadal-redondela-34809.html?edicion=2026": {
+      "title": "Encendido de las Luces de Navidad en Redondela",
+      "source": "Páxinas Galegas",
+      "event_date": "27 al 28 de noviembre",
+      "event_date_key": "2026-11-27",
+      "first_seen": "2026-12-16T12:31:35.512049",
+      "notified_at": null
+    },
+    "https://www.paxinasgalegas.es/fiestas/seran-de-soutoxuste-redondela-53242.html?edicion=2026": {
+      "title": "IV Serán de Soutoxuste en Redondela",
+      "source": "Páxinas Galegas",
+      "event_date": "Sábado, 28 de noviembre",
+      "event_date_key": "2026-11-28",
+      "first_seen": "2026-12-16T12:31:35.512049",
+      "notified_at": null
+    },
+    "https://www.paxinasgalegas.es/fiestas/concerto-de-outono-de-chapela-redondela-53278.html?edicion=2026": {
+      "title": "Concerto de Outono de Chapela en Redondela",
+      "source": "Páxinas Galegas",
+      "event_date": "Sábado, 28 de noviembre",
+      "event_date_key": "2026-11-28",
+      "first_seen": "2026-12-16T12:31:35.512049",
+      "notified_at": null
+    },
+    "https://www.paxinasgalegas.es/fiestas/concerto-de-santa-icia-de-chapela-redondela-48910.html?edicion=2026": {
+      "title": "Concerto de Santa Icía de Chapela en Redondela",
+      "source": "Páxinas Galegas",
+      "event_date": "Sábado, 5 de diciembre",
+      "event_date_key": "2026-12-05",
+      "first_seen": "2026-12-16T12:31:35.512049",
+      "notified_at": null
+    },
+    "https://www.paxinasgalegas.es/fiestas/campeonato-de-futbolin-de-trasma%c3%b1o-redondela-53350.html?edicion=2026": {
+      "title": "Campeonato de Futbolín de Trasmañó en Redondela",
+      "source": "Páxinas Galegas",
+      "event_date": "Sábado, 5 de diciembre",
+      "event_date_key": "2026-12-05",
+      "first_seen": "2026-12-16T12:31:35.512049",
+      "notified_at": null
+    },
+    "https://www.paxinasgalegas.es/fiestas/mercadillo-de-segunda-man-de-chapela-redondela-53372.html?edicion=2026": {
+      "title": "II Mercadillo de Segunda Man de Chapela en Redondela",
+      "source": "Páxinas Galegas",
+      "event_date": "Sábado, 5 de diciembre",
+      "event_date_key": "2026-12-05",
+      "first_seen": "2026-12-16T12:31:35.512049",
+      "notified_at": null
+    },
+    "https://www.paxinasgalegas.es/fiestas/inmaculada-concepcion-de-trasma%c3%b1o-redondela-16522.html?edicion=2026": {
+      "title": "Inmaculada Concepción de Trasmañó en Redondela",
+      "source": "Páxinas Galegas",
+      "event_date": "Martes, 8 de diciembre",
+      "event_date_key": "2026-12-08",
+      "first_seen": "2026-12-16T12:31:35.512049",
+      "notified_at": null
+    },
+    "https://www.paxinasgalegas.es/fiestas/festival-de-navidad-de-vilar-de-infesta-redondela-53499.html?edicion=2026": {
+      "title": "Festival de Navidad de Vilar de Infesta en Redondela",
+      "source": "Páxinas Galegas",
+      "event_date": "Sábado, 12 de diciembre",
+      "event_date_key": "2026-12-12",
+      "first_seen": "2026-12-16T12:31:35.512049",
+      "notified_at": null
+    },
+    "https://www.paxinasgalegas.es/fiestas/programa-de-navidad-cabalgata-de-reyes-redondela-7593.html?edicion=2026": {
+      "title": "Programa de Navidad – Cabalgata de Reyes en Redondela",
+      "source": "Páxinas Galegas",
+      "event_date": "17 de diciembre al 6 de enero",
+      "event_date_key": "2026-12-17",
+      "first_seen": "2026-12-16T12:31:35.512049",
+      "notified_at": "2026-12-16T12:31:35.512049"
+    },
+    "https://www.paxinasgalegas.es/fiestas/festival-de-navidad-del-cpa-bolboreta-redondela-43200.html?edicion=2026": {
+      "title": "Festival de Navidad del CPA Bolboreta en Redondela",
+      "source": "Páxinas Galegas",
+      "event_date": "Sábado, 19 de diciembre",
+      "event_date_key": "2026-12-19",
+      "first_seen": "2026-12-16T12:31:35.512049",
+      "notified_at": "2026-12-16T12:31:35.512049"
+    },
+    "https://www.paxinasgalegas.es/fiestas/torneo-de-ajedrez-de-navidad-redondela-53537.html?edicion=2026": {
+      "title": "III Torneo de Ajedrez de Navidad en Redondela",
+      "source": "Páxinas Galegas",
+      "event_date": "Sábado, 19 de diciembre",
+      "event_date_key": "2026-12-19",
+      "first_seen": "2026-12-16T12:31:35.512049",
+      "notified_at": "2026-12-16T12:31:35.512049"
+    },
+    "https://www.paxinasgalegas.es/fiestas/carnaval-y-fiestas-de-san-blas-de-o-viso-redondela-15499.html?edicion=2027": {
+      "title": "Carnaval y Fiestas de San Blas de O Viso en Redondela",
+      "source": "Páxinas Galegas",
+      "event_date": "3 al 6 de febrero",
+      "event_date_key": "2027-02-03",
+      "first_seen": "2026-12-16T12:31:35.512049",
+      "notified_at": "2026-12-16T12:31:35.512049"
     }
   }
 }
