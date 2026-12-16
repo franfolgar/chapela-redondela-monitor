@@ -1,7 +1,7 @@
 {
   "created_at": "2026-10-24T22:20:19.323545",
-  "last_check": "2026-12-16T12:31:35.512049",
-  "total_registrados": 98,
+  "last_check": "2026-12-16T19:30:40.681228",
+  "total_registrados": 99,
   "articulos": {
     "https://metropolitano.gal/agenda/magosto-y-tunel-del-terror-en-chapela/": {
       "title": "Magosto y Túnel del terror en Chapela",
@@ -878,6 +878,14 @@
       "event_date_key": "2027-02-03",
       "first_seen": "2026-12-16T12:31:35.512049",
       "notified_at": "2026-12-16T12:31:35.512049"
+    },
+    "https://metropolitano.gal/que-hacer/ni-estrasburgo-ni-londres-los-mercados-mas-magicos-de-navidad-para-una-escapada-estan-a-un-paso-de-vigo/": {
+      "title": "Ni Estrasburgo ni Londres, los mercados más mágicos de Navidad para una escapada están a un paso de Vigo",
+      "source": "Metropolitano (Qué Hacer)",
+      "event_date": "11 de enero",
+      "event_date_key": "2027-01-11",
+      "first_seen": "2026-12-16T19:30:40.681228",
+      "notified_at": "2026-12-16T19:30:40.681228"
     }
   }
 }
