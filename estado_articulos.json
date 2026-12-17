@@ -1,7 +1,7 @@
 {
   "created_at": "2026-10-24T22:20:19.323545",
-  "last_check": "2026-12-17T00:30:43.536134",
-  "total_registrados": 100,
+  "last_check": "2026-12-17T20:30:54.728648",
+  "total_registrados": 101,
   "articulos": {
     "https://metropolitano.gal/agenda/magosto-y-tunel-del-terror-en-chapela/": {
       "title": "Magosto y Túnel del terror en Chapela",
@@ -894,6 +894,14 @@
       "event_date_key": "2026-12-21",
       "first_seen": "2026-12-17T00:30:43.536134",
       "notified_at": "2026-12-17T00:30:43.536134"
+    },
+    "https://metropolitano.gal/que-hacer/redondela-se-prepara-para-su-tradicional-desfile-de-rondallas-y-rancho-de-reis-y-aumenta-sus-premios/": {
+      "title": "Redondela se prepara para su tradicional desfile de Rondallas y Rancho de Reis y aumenta sus premios",
+      "source": "Metropolitano (Qué Hacer)",
+      "event_date": "6 de enero",
+      "event_date_key": "2027-01-06",
+      "first_seen": "2026-12-17T20:30:54.728648",
+      "notified_at": "2026-12-17T20:30:54.728648"
     }
   }
 }
