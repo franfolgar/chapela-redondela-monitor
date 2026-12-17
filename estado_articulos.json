@@ -1,7 +1,7 @@
 {
   "created_at": "2026-10-24T22:20:19.323545",
-  "last_check": "2026-12-16T19:30:40.681228",
-  "total_registrados": 99,
+  "last_check": "2026-12-17T00:30:43.536134",
+  "total_registrados": 100,
   "articulos": {
     "https://metropolitano.gal/agenda/magosto-y-tunel-del-terror-en-chapela/": {
       "title": "Magosto y Túnel del terror en Chapela",
@@ -886,6 +886,14 @@
       "event_date_key": "2027-01-11",
       "first_seen": "2026-12-16T19:30:40.681228",
       "notified_at": "2026-12-16T19:30:40.681228"
+    },
+    "https://www.paxinasgalegas.es/fiestas/mercadillo-solidario-de-navidad-redondela-16629.html?edicion=2026": {
+      "title": "Mercadillo Solidario de Navidad en Redondela",
+      "source": "Páxinas Galegas",
+      "event_date": "21 al 27 de diciembre",
+      "event_date_key": "2026-12-21",
+      "first_seen": "2026-12-17T00:30:43.536134",
+      "notified_at": "2026-12-17T00:30:43.536134"
     }
   }
 }
