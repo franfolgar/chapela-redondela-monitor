@@ -1,7 +1,7 @@
 {
   "created_at": "2026-10-24T22:20:19.323545",
-  "last_check": "2026-12-23T19:15:55.697219",
-  "total_registrados": 109,
+  "last_check": "2026-12-25T13:45:39.397043",
+  "total_registrados": 110,
   "articulos": {
     "https://metropolitano.gal/agenda/magosto-y-tunel-del-terror-en-chapela/": {
       "title": "Magosto y Túnel del terror en Chapela",
@@ -967,6 +967,14 @@
       "first_seen": "2026-12-23T19:15:55.697219",
       "notified_at": null,
       "duplicado_de": "https://metropolitano.gal/que-hacer/la-magia-y-la-diversion-tomaran-redondela-con-un-circo-de-nadal-gratuito-cargado-de-espectaculos/"
+    },
+    "https://metropolitano.gal/que-hacer/leticia-sabater-ya-calienta-su-concierto-gratuito-en-el-centro-de-vigo-hasta-que-el-cuerpo-aguante/": {
+      "title": "Leticia Sabater ya calienta su concierto gratuito en el centro de Vigo, \"hasta que el cuerpo aguante\"",
+      "source": "Metropolitano (Qué Hacer)",
+      "event_date": "25 de diciembre",
+      "event_date_key": "2026-12-25",
+      "first_seen": "2026-12-25T13:45:39.397043",
+      "notified_at": "2026-12-25T13:45:39.397043"
     }
   }
 }
