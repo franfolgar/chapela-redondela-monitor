@@ -1,7 +1,7 @@
 {
   "created_at": "2026-10-24T22:20:19.323545",
-  "last_check": "2026-12-29T00:31:07.769541",
-  "total_registrados": 113,
+  "last_check": "2026-12-29T12:00:47.233707",
+  "total_registrados": 114,
   "articulos": {
     "https://metropolitano.gal/agenda/magosto-y-tunel-del-terror-en-chapela/": {
       "title": "Magosto y Túnel del terror en Chapela",
@@ -999,6 +999,14 @@
       "event_date_key": "2026-12-31",
       "first_seen": "2026-12-29T00:31:07.769541",
       "notified_at": "2026-12-29T00:31:07.769541"
+    },
+    "https://metropolitano.gal/que-hacer/el-combo-dominicano-king-africa-y-campanadas-o-porrino-promete-un-un-pre-fin-de-ano-unico-en-galicia/": {
+      "title": "El Combo Dominicano, King África y campanadas, O Porriño promete un un Pre Fin de Año único en Galicia",
+      "source": "Metropolitano (Qué Hacer)",
+      "event_date": "Miércoles, 30 de diciembre",
+      "event_date_key": "2026-12-30",
+      "first_seen": "2026-12-29T12:00:47.233707",
+      "notified_at": "2026-12-29T12:00:47.233707"
     }
   }
 }
