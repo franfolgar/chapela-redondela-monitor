@@ -1,7 +1,7 @@
 {
   "created_at": "2026-10-24T22:20:19.323545",
-  "last_check": "2026-12-29T19:30:45.719487",
-  "total_registrados": 116,
+  "last_check": "2026-12-30T17:00:53.808562",
+  "total_registrados": 117,
   "articulos": {
     "https://metropolitano.gal/agenda/magosto-y-tunel-del-terror-en-chapela/": {
       "title": "Magosto y Túnel del terror en Chapela",
@@ -1023,6 +1023,14 @@
       "event_date_key": "2026-12-31",
       "first_seen": "2026-12-29T19:30:45.719487",
       "notified_at": "2026-12-29T19:30:45.719487"
+    },
+    "https://metropolitano.gal/que-hacer/cuenta-atras-en-redondela-para-su-cabalgata-de-reyes-que-llegaran-en-grandes-camellos/": {
+      "title": "Cuenta atrás en Redondela para su Cabalgata de Reyes, que llegarán en grandes camellos",
+      "source": "Metropolitano (Qué Hacer)",
+      "event_date": "5 de enero",
+      "event_date_key": "2027-01-05",
+      "first_seen": "2026-12-30T17:00:53.808562",
+      "notified_at": "2026-12-30T17:00:53.808562"
     }
   }
 }
