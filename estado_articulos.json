@@ -1,7 +1,7 @@
 {
   "created_at": "2026-10-24T22:20:19.323545",
-  "last_check": "2026-12-30T17:00:53.808562",
-  "total_registrados": 117,
+  "last_check": "2026-12-31T00:30:45.954959",
+  "total_registrados": 118,
   "articulos": {
     "https://metropolitano.gal/agenda/magosto-y-tunel-del-terror-en-chapela/": {
       "title": "Magosto y Túnel del terror en Chapela",
@@ -1031,6 +1031,14 @@
       "event_date_key": "2027-01-05",
       "first_seen": "2026-12-30T17:00:53.808562",
       "notified_at": "2026-12-30T17:00:53.808562"
+    },
+    "https://vigoplan.com/eventos/cotorras-malasombra-teatro-en-redondela/": {
+      "title": "Cotorras | Malasombra | Teatro en Redondela",
+      "source": "Vigo Plan",
+      "event_date": "Sábado, 23 de enero (20:00)",
+      "event_date_key": "2027-01-23",
+      "first_seen": "2026-12-31T00:30:45.954959",
+      "notified_at": "2026-12-31T00:30:45.954959"
     }
   }
 }
